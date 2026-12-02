@@ -26,5 +26,6 @@ gulp.task('minify-js', function () {
         .pipe(gulp.dest('./js'));
 });
 
-// default task
-gulp.task('default', gulp.series('sass', 'minify-js'));
+// Build task used by Netlify and local development
+gulp.task('build', gulp.series('sass', 'minify-js'));
+gulp.task('default', gulp.series('build'));

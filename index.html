@@ -64,11 +64,11 @@
     <section class="navigation">
         <header>
             <div class="header-content">
-                <div class="logo"><a href="#">M&amp;L</a></div>
                 <div class="header-nav">
                     <nav>
                         <ul class="primary-nav">
                             <li><a href="#invitation">Detalles</a></li>
+                            <li><a href="#accesso">Acceso</a></li>
                             <li><a href="#eng-pics">Fotos</a></li>
                         </ul>
                         <!--<ul class="member-actions">
@@ -84,7 +84,7 @@
             <div class="col-md-10 col-md-offset-1">
                 <div class="hero-content text-center">
                     <h1>Mariana & Luis</h1>
-                    <p class="intro">We're engaged! Join us to celebrate.</p>
+                    <p class="intro">¡Estamos comprometidos! Acompáñanos a celebrar.</p>
                     <!--<a href="#" class="btn btn-fill btn-large btn-margin-right">Scroll Down</a> -->
                 </div>
             </div>
@@ -107,10 +107,20 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 text-center">
-                <h3>¡Celebremos nuestro compromiso!</h3>
+                <h3>¡Acompañanos a celebrar nuestro compromiso!</h3>
                 <p>Acompáñanos el sábado 12 de diciembre a las 7:00 p.m. </p>
-                <p>Código de vestimenta: formal.</p>
-                <p>Lugar: poner direccion?.</p>
+                <p>Código de vestimenta: semi formal.</p>
+                <p>Lugar: picachos 3A, Colonia privada Sierra Madre, San Pedro Garza García.</p>
+                
+                                <div class="map-frame">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1798.3185233112374!2d-100.36585624352857!3d25.650169012221333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662bde9ba976363%3A0x32fde768005840a3!2sSierra%20de%20Picachos%203%2C%20Privada%20Sierra%20Madre%2C%2066250%20San%20Pedro%20Garza%20Garc%C3%ADa%2C%20N.L.!5e0!3m2!1sen!2smx!4v1796186983741!5m2!1sen!2smx"
+                                        style="width: 100%; height: 350px; border: 0;"
+                                        title="Mapa del lugar de la celebración"
+                                        allowfullscreen
+                                        loading="lazy"
+                                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                                </div>
             </div>
         </div>
     </div>
@@ -138,34 +148,34 @@
         <div class="row">
             <div class="col-md-6 col-md-offset-3">
                 <h3>Confirma tu asistencia</h3>
-                <p>Completa este formulario para confirmar tu asistencia a nuestra fiesta de compromiso.</p>
+                <p>Nos encantaria contar contigo!</p>
                 <form id="rsvp-form" class="rsvp-form"
                       action=""
                       method="POST">
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <div class="form-input-group">
-                                <i class="fa fa-user"></i><input name="name" class=""
+                                <i class="fa fa-user"></i><input name="nombre" class=""
                                                                  placeholder="Tu nombre"
                                                                  required>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-6 col-sm-6">
-                            <div class="form-input-group">
-                                <i class="fa fa-users"></i><input type="number" name="extras" class="" min="0"
-                                                                  max="4"
-                                                                  placeholder="Número de acompañantes"
-                                                                  required>
-                            </div>
+                        <div class="col-md-12 col-sm-12">
+                            <input type="hidden" name="acompañante" id="extras" value="0">
+                            <label class="plus-one-option" for="plus_one">
+                                <input type="checkbox" id="plus_one">
+                                <span>¿Llevarás un acompañante (+1)?</span>
+                            </label>
                         </div>
-                        <div class="col-md-6 col-sm-6">
+                    </div>
+                    <div class="row" id="plus-one-name-row" hidden>
+                        <div class="col-md-12 col-sm-12">
                             <div class="form-input-group">
-                                <i class="fa fa-key"></i><input type="number" name="invite_code" id="invite_code"
-                                                                class="" min="0"
-                                                                placeholder="Código de invitación"
-                                                                required>
+                                <i class="fa fa-user" aria-hidden="true"></i>
+                                <input type="text" name="nombre acompañante" id="plus_one_name"
+                                       placeholder="Nombre del acompañante">
                             </div>
                         </div>
                     </div>
@@ -186,7 +196,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-12 text-center">
-                <h3 class="header">Engagement Pics</h3>
+                <h3 class="header">Fotos</h3>
             </div>
         </div>
         <div class="row">

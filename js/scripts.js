@@ -175,54 +175,57 @@ $(document).ready(function () {
             title: 'Fiesta de compromiso de Mariana y Luis',
 
             // Event start date
-            start: new Date('Nov 27, 2017 10:00'),
+            start: new Date('Dec 12, 2026 19:00'),
 
             // Event duration (IN MINUTES)
             // duration: 120,
 
             // You can also choose to set an end time
             // If an end time is set, this will take precedence over duration
-            end: new Date('Nov 29, 2017 00:00'),
 
             // Event Address
-            address: 'ITC Fortune Park Hotel, Kolkata',
+            address: 'Picachos 3A, Colonia privada Sierra Madre, San Pedro Garza García, N.L.',
 
             // Event Description
-            description: 'Celebremos el compromiso de Mariana y Luis. Sábado 12 de diciembre a las 7:00 p. m. Vestimenta formal.'
+            description: 'Celebremos el compromiso de Mariana y Luis. Sábado 12 de diciembre a las 7:00 p. m. Vestimenta semi formal.'
         }
     });
 
     $('#add-to-cal').html(myCalendar);
 
+    $('#plus_one').on('change', function () {
+        var hasPlusOne = this.checked;
+        $('#extras').val(hasPlusOne ? '1' : '0');
+        $('#plus-one-name-row').prop('hidden', !hasPlusOne);
+        $('#plus_one_name').prop('required', hasPlusOne);
+
+        if (!hasPlusOne) {
+            $('#plus_one_name').val('');
+        }
+    });
 
     /********************** RSVP **********************/
-    $('#rsvp-form').on('submit', function (e) {
-        e.preventDefault();
+    $('#rsvp-form').on('submit', throttle(function (e) {
+    e.preventDefault();
         var data = $(this).serialize();
 
         $('#alert-wrapper').html(alert_markup('info', '<strong>Un momento, por favor.</strong> Estamos guardando tu respuesta.'));
 
-        if (MD5($('#invite_code').val()) !== 'b0e53b10c1f55ede516b240036b88f40'
-            && MD5($('#invite_code').val()) !== '2ac7f43695eb0479d5846bb38eec59cc') {
-            $('#alert-wrapper').html(alert_markup('danger', '<strong>¡Lo sentimos!</strong> El código de invitación no es correcto.'));
-        } else {
-            $.post('https://script.google.com/macros/s/AKfycbyo0rEknln8LedEP3bkONsfOh776IR5lFidLhJFQ6jdvRiH4dKvHZmtoIybvnxpxYr2cA/exec', data)
-                .done(function (data) {
-                    console.log(data);
-                    if (data.result === "error") {
-                        $('#alert-wrapper').html(alert_markup('danger', data.message));
-                    } else {
-                        $('#alert-wrapper').html('');
-                        $('#rsvp-modal').modal('show');
-                    }
-                })
-                .fail(function (data) {
-                    console.log(data);
-                    $('#alert-wrapper').html(alert_markup('danger', '<strong>¡Lo sentimos!</strong> Hubo un problema con el servidor.'));
-                });
-        }
-    });
-
+        $.post('https://script.google.com/macros/s/AKfycbzJulh6-3fPtLgo0wA5CTfk4ujjgIHD-V33sHM9FtkETaAwY_Mer2inVBbqIILNs5AD/exec', data)
+            .done(function (data) {
+                console.log(data);
+                if (data.result === "error") {
+                    $('#alert-wrapper').html(alert_markup('danger', data.message));
+                } else {
+                    $('#alert-wrapper').html('');
+                    $('#rsvp-modal').modal('show');
+                }
+            })
+            .fail(function (data) {
+                console.log(data);
+                $('#alert-wrapper').html(alert_markup('danger', '<strong>¡Lo sentimos!</strong> Hubo un problema con el servidor.'));
+            });
+    },2000));
 });
 
 /********************** Extras **********************/
@@ -478,4 +481,17 @@ var MD5 = function (string) {
     var temp = WordToHex(a) + WordToHex(b) + WordToHex(c) + WordToHex(d);
 
     return temp.toLowerCase();
+};
+
+const throttle = (func, limit) => {
+    let inThrottle;
+    return function() {
+        const args = arguments;
+        const context = this;
+        if (!inThrottle) {
+            func.apply(context, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
 };
