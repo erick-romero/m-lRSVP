@@ -483,15 +483,15 @@ var MD5 = function (string) {
     return temp.toLowerCase();
 };
 
-const throttle = (func, limit) => {
-    let inThrottle;
-    return function() {
-        const args = arguments;
-        const context = this;
+var throttle = function (func, limit) {
+    var inThrottle;
+    return function () {
+        var args = arguments;
+        var context = this;
         if (!inThrottle) {
             func.apply(context, args);
             inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
+            setTimeout(function () { inThrottle = false; }, limit);
         }
     };
 };
